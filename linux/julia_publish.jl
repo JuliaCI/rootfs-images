@@ -54,7 +54,7 @@ end
 # Versions of the out-of-distro tools we install from upstream.
 const JSIGN_VERSION = "7.4"
 const INNO_SETUP_VERSION = "6.7.3"
-const AWS_KMS_PKCS11_VERSION = "0.0.17"
+const AWS_KMS_PKCS11_VERSION = "0.0.19"
 
 # Build a debian (trixie) based image with the following extra packages.
 packages = [
@@ -111,7 +111,7 @@ artifact_hash, tarball_path, = debootstrap(arch, image; archive, packages) do ro
     my_chroot("""
     set -euo pipefail
     url="https://github.com/JackOfMostTrades/aws-kms-pkcs11/releases/download/v$(AWS_KMS_PKCS11_VERSION)/aws_kms_pkcs11-ubuntu24.04-x86_64.so"
-    sha="621db84872f1eacd84436b84a14f57efd155a4d389f7b457e0c012caa4e0b584"
+    sha="75ce286818706e0e178e81a2006cbca2c735f221c5492ad410cd0d9288efeaf5"
     dest=/usr/lib/x86_64-linux-gnu/pkcs11/aws_kms_pkcs11.so
     mkdir -p "\$(dirname "\$dest")"
     curl -fsSL "\$url" -o "\$dest"
